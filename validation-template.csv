@@ -1,0 +1,6 @@
+test_id,input,expected_result,observed_result,evidence,verdict
+T1,practice-data.csv (24 valid rows),PASS,PASS - all records valid,CI Actions green tick + python validate.py PASS,PASS
+T2,good.csv (RUN-0001 valid),PASS,PASS,pytest test_normal_pass passed,PASS
+T3,empty.csv + missing file,FAIL,FAIL - Empty file / File not found,pytest test_empty_fails + test_missing_file_fails passed,PASS
+T4,bad.csv (duration -5),FAIL,FAIL - negative duration,pytest test_constraint_violation_fails passed,PASS
+T5,dup.csv (duplicate RUN-0001),FAIL,FAIL - duplicate run_id,pytest test_duplicate_fails passed,PASS
